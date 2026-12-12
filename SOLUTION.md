@@ -25,10 +25,10 @@
 ## 6. Линк до решението / Link to the solution
 Апликација или сервис / App or service: https://sepsiswatch-americans.vercel.app
 Како да се проба / How to try it (без најава / no login): Patients → кликни пациент / click a patient; Patients → Simulation → Play; New analysis → „Маж, 67 години, температура 38.9°C, срцева фреквенција 112/min, крвен притисок 90/60, лактат 2.8" → Analyze with AI. Или внесете ID / or just enter an ID: `ICU-103`.
-Код (опционално) / Code (optional): —
+Код (опционално) / Code (optional): https://github.com/MilaStevanoska/SepsisPrediction/tree/feature/sepsiswatch-app
 
 ## 7. Што следува во недела / Next steps for Sunday
-**МК:** (1) Споделена база за пациенти со најава и контрола на пристап (сега зачувувањето е само во прелистувачот). (2) Ретрениран модел на реална преваленца со калибрација. (3) Тест-множество и надворешна валидација.
-**EN:** (1) A shared patient database with login and access control (saving is currently browser-only). (2) Retrain at real-world prevalence with calibration. (3) Held-out test evaluation and external validation.
+**МК:** (1) Вистинска база на податоци (сега зачувувањето е само во прелистувачот), што ќе овозможи: заеднички пациенти за целиот тим од секој уред; историја час-по-час по псевдоним-ID, за трендови и ризик низ време и кај нови пациенти; автоматско пополнување по ID на секој уред; најава, контрола на пристап и евиденција на промени. (2) Ретрениран модел на реална преваленца со калибрација. (3) Тест-множество и надворешна валидација.
+**EN:** (1) A real database (saving is currently browser-only), which will enable: patients shared by the whole care team on any device; hour-by-hour history per pseudonymous ID, so trends and risk over time also work for new patients; ID auto-fill on every device; login, access control and a change log. (2) Retrain at real-world prevalence with calibration. (3) Held-out test evaluation and external validation.
 
 *Истражувачки прототип, не е за клиничка употреба. / Research prototype, not for clinical use.*
