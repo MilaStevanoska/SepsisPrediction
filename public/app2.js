@@ -29,20 +29,22 @@ function chart(o){const W=o.w||680,H=o.h||230,m={l:46,r:14,t:12,b:26},iw=W-m.l-m
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg>`}
 
 /* ---------- navigation ---------- */
-function showPage(p){curPage=p;
- ["dash","pat","sim","models","research","analyze"].forEach(x=>$("pg-"+x).classList.toggle("hide",x!=p));
- document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p==(p=="pat"?"dash":p)));
+function showPage(p){curPage=p;const pg=p=="home"?"analyze":p;
+ ["dash","pat","sim","models","research","analyze"].forEach(x=>$("pg-"+x).classList.toggle("hide",x!=pg));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p==(p=="pat"||p=="sim"?"dash":p)));
  if(p!="sim")stopSim();
- if(p=="analyze"){go(0)}
+ if(p=="home")go(0);else if(p=="analyze")go(1);
  rerender();window.scrollTo(0,0)}
 function openPatient(id){curP=DATA.find(p=>p.id==id);showPage("pat")}
 async function rerender(){await loadData();
  if(curPage=="dash")rDash();else if(curPage=="pat")rPat();else if(curPage=="sim")rSim();else if(curPage=="models")rModels();else if(curPage=="research")rResearch()}
 
-/* ---------- 1. ICU dashboard ---------- */
+/* ---------- sub-tabs inside "Patients" ---------- */
+function subtabs(a){return `<div class="tabs2" style="margin:0 0 14px"><button class="${a=="dash"?"on":""}" onclick="showPage('dash')">${S("Преглед","Overview")}</button><button class="${a=="sim"?"on":""}" onclick="showPage('sim')">${S("Симулација","Simulation")}</button></div>`}
+/* ---------- 1. Patients overview ---------- */
 function rDash(){const P=DATA,sc_=p=>sc(p),elev=P.filter(p=>sc_(p)>=40).length,pri=P.filter(p=>sc_(p)>=70).length;
  const sorted=[...P].sort((a,b)=>sc_(b)-sc_(a));
- $("pg-dash").innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${S("ICU преглед","ICU overview")}</h2><span class="demo" style="background:#3237b8">${S("Истражувачко демо","Research demo")}</span></div>
+ $("pg-dash").innerHTML=`<div class="card">${subtabs("dash")}<div style="display:flex;justify-content:space-between;align-items:center"><h2>${S("Пациенти","Patients")}</h2><span class="demo" style="background:#3237b8">${S("Истражувачко демо","Research demo")}</span></div>
  <div class="sub">${S("Реални, де-идентификувани пациенти од тест-множество (не користени за тренинг). Последен час од записот.","Real, de-identified patients from the held-out test set (not used for training). Latest hour of each record.")}</div>
  <div class="kpis"><div class="kpi"><small>${S("Пациенти","Patients")}</small><b>${P.length}</b></div><div class="kpi"><small>${S("Покачен скор","Elevated score")}</small><b style="color:var(--amb)">${elev}</b></div><div class="kpi"><small>${S("Приоритетен преглед","Priority review")}</small><b style="color:var(--red)">${pri}</b></div></div>
  <table class="tb"><tr><th>${S("Пациент","Patient")}</th><th>${S("Возраст","Age")}</th><th>HR</th><th>MAP</th><th>${S("AI скор","AI score")}</th><th>${S("Тренд","Trend")}</th></tr>
@@ -89,7 +91,7 @@ function rSim(){if(!simP)simP=DATA.find(p=>p.sepsis)||DATA[0];const p=simP,n=p.h
  const alertIdx=p.score.findIndex(x=>x*100>=simThr),alertShown=alertIdx>=0&&alertIdx<=i;
  const lead=alertIdx>=0&&p.onset!=null?p.onset-p.hours[alertIdx]:null;
  const ys=p.score.map((x,k)=>k<=i?x*100:null);
- $("pg-sim").innerHTML=`<div class="card"><h2>${S("Симулација на пациент","Patient simulation")}</h2><div class="sub">${S("Повторно пуштање на вистински запис час по час: кога моделот прв крева аларм во однос на првиот позитивен лабел?","Replay a real record hour by hour: when does the model first raise an alert relative to the first positive label?")}</div>
+ $("pg-sim").innerHTML=`<div class="card">${subtabs("sim")}<h2>${S("Симулација на пациент","Patient simulation")}</h2><div class="sub">${S("Повторно пуштање на вистински запис час по час: кога моделот прв крева аларм во однос на првиот позитивен лабел?","Replay a real record hour by hour: when does the model first raise an alert relative to the first positive label?")}</div>
  <div class="row" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:12px">
  <div class="f"><label><small>${S("Пациент","Patient")}</small></label><div class="inp"><select onchange="simP=DATA.find(x=>x.id==this.value);simI=0;stopSim();rSim()">${DATA.map(x=>`<option ${x.id==p.id?"selected":""} value="${x.id}">${x.id} (${x.sepsis?S("сепса","sepsis"):S("контрола","control")})</option>`).join("")}</select></div></div>
  <div class="f"><label><small>${S("Праг за аларм (скор)","Alert threshold (score)")}</small></label><div class="inp"><select onchange="simThr=+this.value;rSim()">${[40,50,60,70].map(t=>`<option ${t==simThr?"selected":""}>${t}</option>`).join("")}</select></div></div>
@@ -125,4 +127,4 @@ function rResearch(){const E=RES.entropy;
  <li>${S("Лабелот во PhysioNet е поместен 6ч пред клиничкиот почеток.","PhysioNet labels are shifted 6h before clinical onset.")}</li>
  <li>${S("Истражувачки прототип, не е за клиничка употреба.","Research prototype, not for clinical use.")}</li></ul></div>`}
 
-window.addEventListener("load",()=>{showPage("dash")});
+window.addEventListener("load",()=>{showPage("home")});

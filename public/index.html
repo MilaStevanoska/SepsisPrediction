@@ -72,14 +72,15 @@ td input{width:100%;min-width:48px;padding:5px;border:1px solid #cfd3ee;border-r
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.vc{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.vc small{display:block;color:var(--mute);font-size:12px}.vc b{display:block;font-size:26px;margin:4px 0}
 .tabs2{display:flex;gap:6px;margin:12px 0}.tabs2 button{border:0;background:#f3f4fb;padding:7px 14px;border-radius:999px;font:600 13px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}.tabs2 button.on{background:#1d2160;color:#fff}
 .page.hide{display:none}.chip{border:1px solid #c9cdea;background:#fff;color:var(--p);border-radius:999px;padding:6px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}.chip:hover{background:var(--soft)}.chip.me{border-style:dashed}
+.sec{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}.sh{font-weight:700;display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:16px}.num{width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:13px}
 @media print{header .lang,.nav,.btn,#stepper{display:none!important}body{background:#fff}.card{box-shadow:none}}
 </style></head><body><div class="wrap">
 <header>
- <div class="logo"><svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#eef0ff"/><path d="M6 25h9l4-11 7 22 5-14 3 3h8" stroke="#3237b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="logo" onclick="showPage('home')" style="cursor:pointer"><svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#eef0ff"/><path d="M6 25h9l4-11 7 22 5-14 3 3h8" stroke="#3237b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
  <div><b>SepsisWatch AI</b><small data-t="tag"></small></div></div>
  <div class="lang"><button id="bmk" onclick="setL('mk')">MK</button><button id="ben" onclick="setL('en')">EN</button></div>
 </header>
-<nav class="nav2" id="nav"><button data-p="dash" onclick="showPage('dash')">▦ <span class="n" data-mk="ICU преглед" data-en="ICU dashboard"></span></button><button data-p="analyze" onclick="showPage('analyze')">✚ <span class="n" data-mk="Нова анализа" data-en="New analysis"></span></button><button data-p="sim" onclick="showPage('sim')">▶ <span class="n" data-mk="Симулација" data-en="Simulation"></span></button><button data-p="models" onclick="showPage('models')">⚖ <span class="n" data-mk="Модели" data-en="Models"></span></button><button data-p="research" onclick="showPage('research')">⚗ <span class="n" data-mk="Истражување" data-en="Research"></span></button></nav>
+<nav class="nav2" id="nav"><button data-p="home" onclick="showPage('home')">⌂ <span class="n" data-mk="Почетна" data-en="Home"></span></button><button data-p="dash" onclick="showPage('dash')">▦ <span class="n" data-mk="Пациенти" data-en="Patients"></span></button><button data-p="analyze" onclick="showPage('analyze')">✚ <span class="n" data-mk="Нова анализа" data-en="New analysis"></span></button><button data-p="models" onclick="showPage('models')">⚖ <span class="n" data-mk="Модели" data-en="Models"></span></button><button data-p="research" onclick="showPage('research')">⚗ <span class="n" data-mk="Истражување" data-en="Research"></span></button></nav>
 
 <div id="pg-analyze" class="page hide">
 <!-- LANDING -->
@@ -87,7 +88,7 @@ td input{width:100%;min-width:48px;padding:5px;border:1px solid #cfd3ee;border-r
  <div class="hero"><div>
   <h1 data-t="h0"></h1><div class="sub" data-t="h0b" style="font-size:20px"></div>
   <p data-t="p0" style="font-size:16px;line-height:1.5"></p>
-  <button class="btn" onclick="go(1)"><span style="font-size:22px">+</span><span><span data-t="start"></span><small data-t="startS"></small></span><span>→</span></button>
+  <button class="btn" onclick="showPage('analyze')"><span style="font-size:22px">+</span><span><span data-t="start"></span><small data-t="startS"></small></span><span>→</span></button> <button class="btn ghost" style="margin-left:10px" onclick="showPage('dash')"><span data-t="dashbtn"></span></button>
  </div>
  <div class="art"><svg viewBox="0 0 400 300"><rect x="40" y="70" width="170" height="120" rx="14" fill="#c9cffa" opacity=".6"/><path d="M52 135h28l12-34 20 70 14-48 8 12h60" stroke="#3237b8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
  <circle cx="290" cy="110" r="38" fill="#f1c7a8"/><path d="M252 106c4-34 70-38 76 0-14-12-60-14-76 0z" fill="#1c2250"/><path d="M230 290c0-60 30-110 60-110s60 50 60 110z" fill="#fff" stroke="#dfe3ff"/><rect x="262" y="190" width="70" height="52" rx="6" fill="#2f3fb0" transform="rotate(-12 297 216)"/></svg></div></div>
@@ -118,33 +119,48 @@ td input{width:100%;min-width:48px;padding:5px;border:1px solid #cfd3ee;border-r
 <section id="v2" class="card hide">
  <h2 data-t="h2"></h2><div class="sub" data-t="h2s"></div>
  <div class="grid"><div>
-  <div class="card" style="box-shadow:none;padding:20px"><b data-t="struct"></b> <span class="en" data-t="structS"></span>
-  <div class="fields" style="margin-top:14px">
-   <div class="f"><label><small data-t="l_age"></small>* <span data-t="age"></span></label><div class="inp"><input id="age" type="number" oninput="status()"><span data-t="yrs"></span></div></div>
-   <div class="f"><label><small data-t="l_temp"></small>* <span data-t="temp"></span></label><div class="inp"><input id="Temp" type="number" step="0.1" oninput="status()"><span>°C</span></div></div>
-   <div class="f"><label><small data-t="l_hr"></small>* <span data-t="hr"></span></label><div class="inp"><input id="HR" type="number" oninput="status()"><span>/min</span></div></div>
-   <div class="f"><label><small data-t="l_rr"></small>* <span data-t="rr"></span></label><div class="inp"><input id="Resp" type="number" oninput="status()"><span>/min</span></div></div>
-   <div class="f"><label><small data-t="l_bp"></small>* <span data-t="bp"></span></label><div class="inp"><input id="SBP" type="number" oninput="status()"><span>/</span><input id="DBP" type="number" oninput="status()"><span>mmHg</span></div></div>
-   <div class="f"><label><small data-t="l_wbc"></small><span data-t="wbc"></span></label><div class="inp"><input id="WBC" type="number" step="0.1" oninput="status()"><span>×10⁹/L</span></div></div>
-   <div class="f"><label><small data-t="l_lac"></small><span data-t="lac"></span></label><div class="inp"><input id="Lactate" type="number" step="0.1" oninput="status()"><span>mmol/L</span></div></div>
-   <div class="f"><label><small data-t="l_sex"></small>* <span data-t="sex"></span></label><div class="inp"><select id="gender"><option value="1" data-t="male"></option><option value="0" data-t="female"></option></select></div></div>
-   <div class="f"><label><small data-t="l_o2"></small><span data-t="o2"></span></label><div class="inp"><input id="O2Sat" type="number" oninput="status()"><span>%</span></div></div>
-   <div class="f"><label><small data-t="curt"></small></label><div class="inp"><input id="curT" type="datetime-local" onchange="status()"></div></div>
-  </div></div>
-  <details><summary data-t="more"></summary>
-   <div class="fields" style="margin-top:12px">
-    <div class="f"><label><small>Creatinine</small></label><div class="inp"><input id="Creatinine" type="number" step="0.1"><span>mg/dL</span></div></div>
-    <div class="f"><label><small>Platelets</small></label><div class="inp"><input id="Platelets" type="number"><span>×10³/µL</span></div></div>
-    <div class="f"><label><small>Glucose</small></label><div class="inp"><input id="Glucose" type="number"><span>mg/dL</span></div></div>
-    <div class="f"><label><small>BUN</small></label><div class="inp"><input id="BUN" type="number"><span>mg/dL</span></div></div>
-    <div class="f"><label><small>pH</small></label><div class="inp"><input id="pH" type="number" step="0.01"><span></span></div></div>
-    <div class="f"><label><small data-t="hosp"></small></label><div class="inp"><input id="hosp" type="number" value="0"><span>h</span></div></div>
-   </div></details>
-  <details id="hdet"><summary data-t="hist"></summary><div class="note" data-t="histS"></div><div style="overflow:auto"><table id="tbl"></table></div><p><button class="btn ghost" style="padding:8px 14px" onclick="addHistRow()">+ <span data-t="addm"></span></button></p></details>
+  <div class="sec"><div class="sh"><span class="num">1</span><span data-t="sec1"></span></div>
+   <div class="fields">
+    <div class="f"><label><span data-t="patl"></span></label><div class="inp"><input id="pid" data-t-ph="pidph" maxlength="12" oninput="pidChanged()"></div></div>
+    <div class="f"><label>* <span data-t="age"></span></label><div class="inp"><input id="age" type="number" oninput="status()"><span data-t="yrs"></span></div></div>
+    <div class="f"><label>* <span data-t="sex"></span></label><div class="inp"><select id="gender"><option value="1" data-t="male"></option><option value="0" data-t="female"></option></select></div></div>
+   </div>
+   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" style="padding:8px 14px" onclick="savePatient()"><span data-t="savep"></span></button><span id="autoS" class="note" style="margin:0;color:var(--grn);font-weight:600"></span></div>
+   <div class="note" data-t="pidnote" style="margin-top:6px"></div>
+   <div id="pidWarn" class="hide" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:#fff3df;border:1px solid #f2d9a8"><div id="pidWarnT" style="font-weight:600;margin-bottom:8px"></div><button class="btn ghost" style="padding:8px 14px" onclick="warnLoad()"><span data-t="loadex"></span></button> <button class="btn ghost" style="padding:8px 14px;border-color:#d6264a;color:#d6264a" onclick="warnOverwrite()"><span data-t="overw"></span></button></div>
+  </div>
+
+  <div class="sec"><div class="sh"><span class="num">2</span><span data-t="sec2"></span></div>
+   <div class="fields">
+    <div class="f" style="grid-column:1/-1"><label><span data-t="curt"></span></label><div class="inp" style="max-width:260px"><input id="curT" type="datetime-local" onchange="status()"></div></div>
+    <div class="f"><label>* <span data-t="temp"></span></label><div class="inp"><input id="Temp" type="number" step="0.1" oninput="status()"><span>°C</span></div></div>
+    <div class="f"><label>* <span data-t="hr"></span></label><div class="inp"><input id="HR" type="number" oninput="status()"><span>/min</span></div></div>
+    <div class="f"><label>* <span data-t="rr"></span></label><div class="inp"><input id="Resp" type="number" oninput="status()"><span>/min</span></div></div>
+    <div class="f"><label>* <span data-t="bp"></span></label><div class="inp"><input id="SBP" type="number" oninput="status()" style="padding:11px 4px;text-align:center"><span style="padding:0 4px">/</span><input id="DBP" type="number" oninput="status()" style="padding:11px 4px;text-align:center"><span style="padding:0 6px;font-size:11px">mmHg</span></div></div>
+    <div class="f"><label><span data-t="o2"></span></label><div class="inp"><input id="O2Sat" type="number" oninput="status()"><span>%</span></div></div>
+    <div class="f"><label><span data-t="wbc"></span></label><div class="inp"><input id="WBC" type="number" step="0.1" oninput="status()"><span>×10⁹/L</span></div></div>
+    <div class="f"><label><span data-t="lac"></span></label><div class="inp"><input id="Lactate" type="number" step="0.1" oninput="status()"><span>mmol/L</span></div></div>
+   </div>
+   <details><summary data-t="more"></summary>
+    <div class="fields" style="margin-top:12px">
+     <div class="f"><label>Creatinine</label><div class="inp"><input id="Creatinine" type="number" step="0.1"><span>mg/dL</span></div></div>
+     <div class="f"><label>Platelets</label><div class="inp"><input id="Platelets" type="number"><span>×10³/µL</span></div></div>
+     <div class="f"><label>Glucose</label><div class="inp"><input id="Glucose" type="number"><span>mg/dL</span></div></div>
+     <div class="f"><label>BUN</label><div class="inp"><input id="BUN" type="number"><span>mg/dL</span></div></div>
+     <div class="f"><label>pH</label><div class="inp"><input id="pH" type="number" step="0.01"><span></span></div></div>
+     <div class="f"><label data-t="hosp"></label><div class="inp"><input id="hosp" type="number" value="0"><span>h</span></div></div>
+    </div></details>
+  </div>
+
+  <div class="sec"><div class="sh"><span class="num">3</span><span data-t="sec3"></span></div>
+   <div class="note" data-t="histS" style="margin-bottom:8px"></div>
+   <details id="hdet"><summary data-t="hist"></summary><div style="overflow:auto"><table id="tbl"></table></div></details>
+   <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" style="padding:9px 16px" onclick="newReading()">⏭ <span data-t="newr"></span></button> <button class="btn ghost" style="padding:9px 16px" onclick="addHistRow()">+ <span data-t="addm"></span></button></div>
+  </div>
  </div>
- <div class="card panel" style="box-shadow:none;padding:20px;align-self:start"><h3><span data-t="ds"></span> <span class="en" data-t="dsS"></span></h3><ul id="dsl"></ul></div>
+ <div class="card panel" style="box-shadow:none;padding:20px;align-self:start"><h3><span data-t="ds"></span></h3><ul id="dsl"></ul></div>
  </div>
- <div class="row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><div class="inp" style="max-width:200px"><input id="pid" data-t-ph="pidph" maxlength="12"></div><button class="btn ghost" style="padding:9px 16px" onclick="savePatient()"><span data-t="savep"></span></button><span class="note" data-t="pidnote" style="margin:0"></span></div><div class="err" id="e2"></div>
+ <div class="err" id="e2"></div>
  <div class="nav"><button class="btn ghost" onclick="go(1)">←&nbsp;<span><span data-t="back"></span></span></button>
  <button class="btn" id="bp" onclick="doPredict()"><span><span data-t="calc"></span><small data-t="calcS"></small></span><span>→</span></button></div>
 </section>
@@ -168,34 +184,34 @@ td input{width:100%;min-width:48px;padding:5px;border:1px solid #cfd3ee;border-r
 <script src="/app2.js"></script>
 <script>
 const T={
-mk:{tag:"Клинички копилот / Clinical Copilot",h0:"AI помошник за рана детекција на сепса",h0b:"AI assistant for early sepsis detection",p0:"Внесете клинички опис или мерења на пациент. AI ќе ги структуира податоците и ќе го пресмета ризикот од сепса со нашиот модел.",start:"Започни нова анализа",startS:"Start a new analysis",f1:"Брза анализа",f1s:"Fast analysis",f2:"Претвора клинички текст во структурирани податоци",f2s:"Converts clinical text to structured data",f3:"Објаснување на резултатот",f3s:"Result explanation (SHAP)",
+mk:{tag:"Клинички копилот / Clinical Copilot",h0:"AI помошник за рана детекција на сепса",h0b:"AI assistant for early sepsis detection",p0:"Внесете клинички опис или мерења на пациент. AI ќе ги структуира податоците и ќе го пресмета ризикот од сепса со нашиот модел.",start:"Започни нова анализа",startS:"Start a new analysis",dashbtn:"Отвори ги пациентите",f1:"Брза анализа",f1s:"Fast analysis",f2:"Претвора клинички текст во структурирани податоци",f2s:"Converts clinical text to structured data",f3:"Објаснување на резултатот",f3s:"Result explanation (SHAP)",
 st1:"Внес на податоци",st1s:"Data input",st2:"Преглед и потврда",st2s:"Review & confirm",st3:"Резултат",st3s:"Result",
 h1:"Внесете податоци за пациентот",h1s:"Enter patient information",tab1:"Клинички опис (AI екстракција)",tab1s:"Clinical description (AI extraction)",tab2:"Рачен внес на податоци",tab2s:"Manual data entry",analyze:"Анализирај со AI",analyzeS:"Analyze with AI",enter:"Продолжи кон рачен внес",enterS:"Continue to manual entry",
 ph:"Пр: Маж, 67 години, со температура 38.9°C, срцева фреквенција 112/min, респираторна фреквенција 24/min и крвен притисок 90/60 mmHg. Лабораторија: леукоцити 15.2 ×10⁹/L, лактат 2.8 mmol/L.",wait:"Се анализира…",
-h2:"Прегледајте и потврдете ги извлечените податоци",h2s:"Review and confirm the extracted data",struct:"Структурирани податоци",structS:"Structured data",
+h2:"Прегледајте и потврдете ги податоците",h2s:"Додадете претходни мерења за посигурна проценка (опционално).",struct:"Тековно мерење (последно)",structS:"Current reading",
 age:"Возраст",l_age:"Age",temp:"Температура",l_temp:"Temperature",hr:"Срцева фреквенција",l_hr:"Heart rate",rr:"Респираторна фр.",l_rr:"Respiratory rate",bp:"Крвен притисок",l_bp:"Blood pressure",wbc:"Леукоцити",l_wbc:"WBC",lac:"Лактат",l_lac:"Lactate",sex:"Пол",l_sex:"Sex",o2:"Сатурација",l_o2:"O₂ saturation",yrs:"год.",male:"Машки",female:"Женски",
-more:"Дополнителни лабораториски вредности (опционално)",hosp:"Време од прием (h)",hist:"Претходни часови (опционално, ја подобрува точноста)",histS:"Моделот користи 12-часовен прозорец. Додајте претходни мерења со датум и време (до 11 часа пред тековното); празно = недостасува.",
+more:"Дополнителни лабораториски вредности (опционално)",hosp:"Време од прием (h)",hist:"Табела со претходни мерења (датум и време)",histS:"Моделот користи 12-часовен прозорец. Додајте претходни мерења со датум и време (до 11 часа пред тековното); празно = недостасува.",
 ds:"Статус на податоците",dsS:"Data status",req:"Задолжителни (целосни)",reqS:"Required (complete)",reqM:"Задолжителни (недостасуваат)",reqMS:"Required (missing)",opt:"Дополнителни (достапни)",optS:"Optional (available)",optM:"Дополнителни (недостасуваат)",optMS:"Optional (missing)",
 back:"Назад",calc:"Потврди и пресметај ризик",calcS:"Confirm and calculate risk",
 h3:"Резултат од анализата",h3s:"Analysis result",hi:"Висок ризик од сепса",mid:"Умерен ризик од сепса",lo:"Низок ризик од сепса",risk:"скор на ризик",scoreNote:"Скорот е добиен од модел трениран на балансиран примерок (50% сепса / 50% контроли). Служи за рангирање на ризикот и не е веројатност во реална популација.",keyf:"Клучни фактори (објаснување на моделот)",keyfS:"Key factors (model explanation – SHAP)",
 sumt:"Резиме / Summary",pat:"Пациент",male2:"маж",female2:"жена",y:"год.",findings:"Главни наоди",rec:"Препорака",
 recHi:"Итна клиничка проценка и management според протоколот за сепса.",recMid:"Внимателно следење и повторна проценка на витални знаци и лабораторија.",recLo:"Рутинско следење; повторете ја проценката ако состојбата се промени.",
 pdf:"Преземи извештај (PDF) / Download report",newa:"Нова анализа",disc:"Истражувачки прототип, не е за клиничка употреба. Алатка за поддршка на одлука: лекарот секогаш ја потврдува проценката.",
-errReq:"Пополнете ги задолжителните полиња.",idhint:"Или внесете само ID на пациент (пр. ICU-103 или зачуван ID) за автоматско пополнување.",pidph:"ID (пр. PT-001)",savep:"Зачувај пациент",pidnote:"Зачувано само во овој прелистувач. Не внесувајте име или матичен број, користете псевдоним-ID.",noid:"Нема пациент со таков ID.",badid:"ID: 2–8 букви, цртичка, број (пр. PT-001).",savedok:"Зачувано:",curt:"Датум и време на мерење (сега)",addm:"Додај мерење"},
-en:{tag:"Clinical Copilot",h0:"AI assistant for early sepsis detection",h0b:"",p0:"Enter a clinical description or patient measurements. AI structures the data and calculates sepsis risk with our model.",start:"Start a new analysis",startS:"",f1:"Fast analysis",f1s:"",f2:"Converts clinical text to structured data",f2s:"",f3:"Result explanation (SHAP)",f3s:"",
+errReq:"Пополнете ги задолжителните полиња.",idhint:"Или внесете само ID на пациент (пр. ICU-103 или зачуван ID) за автоматско пополнување.",pidph:"ID (пр. PT-001)",savep:"Зачувај пациент",pidnote:"Зачувано само во овој прелистувач. Не внесувајте име или матичен број, користете псевдоним-ID.",noid:"Нема пациент со таков ID.",badid:"ID: 2–8 букви, цртичка, број (пр. PT-001).",savedok:"Зачувано:",sec1:"Пациент",sec2:"Тековно мерење",sec3:"Претходни мерења",exists:"ID „{id}“ веќе постои. Што сакате?",loadex:"Вчитај го постоечкиот",overw:"Пребриши со тековните вредности",newp:"Нов пациент {id}: внесете ги податоците. Се зачувува автоматски.",curt:"Датум и време на мерење (сега)",addm:"Додај претходно мерење",patl:"Пациент ID",newr:"Ново мерење (следен час)",autos:"Автоматски зачувано:",draftb:"↩ Продолжи со претходниот внес"},
+en:{tag:"Clinical Copilot",h0:"AI assistant for early sepsis detection",h0b:"",p0:"Enter a clinical description or patient measurements. AI structures the data and calculates sepsis risk with our model.",start:"Start a new analysis",startS:"",dashbtn:"Open patients",f1:"Fast analysis",f1s:"",f2:"Converts clinical text to structured data",f2s:"",f3:"Result explanation (SHAP)",f3s:"",
 st1:"Data input",st1s:"",st2:"Review & confirm",st2s:"",st3:"Result",st3s:"",
 h1:"Enter patient information",h1s:"",tab1:"Clinical description (AI extraction)",tab1s:"",tab2:"Manual data entry",tab2s:"",analyze:"Analyze with AI",analyzeS:"",enter:"Continue to manual entry",enterS:"",
 ph:"E.g.: Male, 67 years old, temperature 38.9°C, heart rate 112/min, respiratory rate 24/min and blood pressure 90/60 mmHg. Labs: WBC 15.2 ×10⁹/L, lactate 2.8 mmol/L.",wait:"Analyzing…",
-h2:"Review and confirm the extracted data",h2s:"",struct:"Structured data",structS:"",
+h2:"Review and confirm the data",h2s:"Add earlier readings for a more reliable estimate (optional).",struct:"Current reading (latest)",structS:"",
 age:"Age",l_age:"",temp:"Temperature",l_temp:"",hr:"Heart rate",l_hr:"",rr:"Respiratory rate",l_rr:"",bp:"Blood pressure",l_bp:"",wbc:"WBC",l_wbc:"",lac:"Lactate",l_lac:"",sex:"Sex",l_sex:"",o2:"O₂ saturation",l_o2:"",yrs:"y",male:"Male",female:"Female",
-more:"Additional lab values (optional)",hosp:"Time since admission (h)",hist:"Earlier hours (optional, improves accuracy)",histS:"The model uses a 12-hour window. Add earlier readings with date and time (up to 11 hours before the current one); empty = missing.",
+more:"Additional lab values (optional)",hosp:"Time since admission (h)",hist:"Table of earlier readings (date & time)",histS:"The model uses a 12-hour window. Add earlier readings with date and time (up to 11 hours before the current one); empty = missing.",
 ds:"Data status",dsS:"",req:"Required (complete)",reqS:"",reqM:"Required (missing)",reqMS:"",opt:"Optional (available)",optS:"",optM:"Optional (missing)",optMS:"",
 back:"Back",calc:"Confirm and calculate risk",calcS:"",
 h3:"Analysis result",h3s:"",hi:"High risk of sepsis",mid:"Moderate risk of sepsis",lo:"Low risk of sepsis",risk:"risk score",scoreNote:"The score comes from a model trained on a balanced case/control sample (50% sepsis / 50% controls). It ranks risk and is not a real-world probability.",keyf:"Key factors (model explanation – SHAP)",keyfS:"",
 sumt:"Summary",pat:"Patient",male2:"male",female2:"female",y:"y",findings:"Key findings",rec:"Recommendation",
 recHi:"Urgent clinical assessment and management per the sepsis protocol.",recMid:"Close monitoring and reassessment of vitals and labs.",recLo:"Routine monitoring; reassess if the condition changes.",
 pdf:"Download report (PDF)",newa:"New analysis",disc:"Research prototype, not for clinical use. A decision-support tool: a clinician always confirms the assessment.",
-errReq:"Fill in the required fields.",idhint:"Or enter just a patient ID (e.g. ICU-103 or a saved ID) to auto-fill.",pidph:"ID (e.g. PT-001)",savep:"Save patient",pidnote:"Stored only in this browser. Do not enter names or national ID numbers; use a pseudonymous ID.",noid:"No patient with that ID.",badid:"ID: 2–8 letters, dash, number (e.g. PT-001).",savedok:"Saved:",curt:"Measurement date & time (now)",addm:"Add measurement"}};
+errReq:"Fill in the required fields.",idhint:"Or enter just a patient ID (e.g. ICU-103 or a saved ID) to auto-fill.",pidph:"ID (e.g. PT-001)",savep:"Save patient",pidnote:"Stored only in this browser. Do not enter names or national ID numbers; use a pseudonymous ID.",noid:"No patient with that ID.",badid:"ID: 2–8 letters, dash, number (e.g. PT-001).",savedok:"Saved:",sec1:"Patient",sec2:"Current reading",sec3:"Earlier readings",exists:"ID “{id}” already exists. What do you want to do?",loadex:"Load existing",overw:"Overwrite with current values",newp:"New patient {id}: enter the data. It saves automatically.",curt:"Measurement date & time (now)",addm:"Add earlier reading",patl:"Patient ID",newr:"New reading (next hour)",autos:"Auto-saved:",draftb:"↩ Resume last entry"}};
 const NAMES={mk:{HR:"Срцева фреквенција",Temp:"Температура",Resp:"Респираторна фр.",SBP:"Систолен притисок",DBP:"Дијастолен притисок",MAP:"Среден притисок",O2Sat:"Сатурација",Lactate:"Лактат",WBC:"Леукоцити",Creatinine:"Креатинин",Platelets:"Тромбоцити",Glucose:"Гликемија",BUN:"Уреа (BUN)",pH:"pH",Age:"Возраст",Gender:"Пол",ICULOS:"Време на ICU",HospAdmTime:"Време од прием"},
  en:{HR:"Heart rate",Temp:"Temperature",Resp:"Respiratory rate",SBP:"Systolic BP",DBP:"Diastolic BP",MAP:"Mean arterial pressure",O2Sat:"O₂ saturation",Lactate:"Lactate",WBC:"WBC",Creatinine:"Creatinine",Platelets:"Platelets",Glucose:"Glucose",BUN:"BUN",pH:"pH",Age:"Age",Gender:"Sex",ICULOS:"ICU stay",HospAdmTime:"Time since admission"}};
 const SUF={mk:{last:"последна",mean:"просек",max:"макс.",min:"мин.",std:"варијабилност",range:"опсег",slope:"тренд",missing_ratio:"недостасува",count:"бр. мерења"},en:{last:"latest",mean:"mean",max:"max",min:"min",std:"variability",range:"range",slope:"trend",missing_ratio:"missing",count:"count"}};
@@ -212,7 +228,7 @@ function go(n){["v0","v1","v2","v3"].forEach((v,i)=>$(v).classList.toggle("hide"
  window.scrollTo(0,0)}
 function tab(n){$("tab1").classList.toggle("on",n==1);$("tab2").classList.toggle("on",n==2);$("tx").classList.toggle("hide",n!=1);$("mn").classList.toggle("hide",n!=2)}
 const num=id=>{const v=$(id).value.trim();return v===""?null:Number(v)};
-function status(){ensureCurT();const ok=REQ.filter(k=>num(k)!=null).length==REQ.length,opt=OPT.filter(k=>num(k)!=null).length==OPT.length,t=T[L];
+function status(){ensureCurT();saveDraft();const ok=REQ.filter(k=>num(k)!=null).length==REQ.length,opt=OPT.filter(k=>num(k)!=null).length==OPT.length,t=T[L];
  $("dsl").innerHTML=[[ok,ok?t.req:t.reqM,ok?t.reqS:t.reqMS],[opt,opt?t.opt:t.optM,opt?t.optS:t.optMS]].map(([g,a,b])=>`<li><span class="ck ${g?"":"no"}">${g?"✓":""}</span><span>${a}<small>${b}</small></span></li>`).join("")}
 const pad=n=>String(n).padStart(2,"0");
 const fmtDT=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -221,7 +237,7 @@ function ensureCurT(){if(!$("curT").value){const d=new Date();d.setMinutes(0,0,0
 function histInit(){$("tbl").innerHTML="<tr><th>"+(L=="mk"?"Датум и време":"Date & time")+"</th>"+HIST.map(c=>`<th>${c}</th>`).join("")+"<th></th></tr>"}
 function addHistRow(dt,vals){const tb=$("tbl");if(!tb.rows.length)histInit();ensureCurT();
  if(!dt){const ts=[...tb.querySelectorAll("input[data-dt]")].map(i=>i.value).filter(Boolean).sort();const base=ts.length?new Date(ts[0]):curTime();dt=fmtDT(new Date(base.getTime()-3600000))}
- const r=tb.insertRow();r.innerHTML=`<td><input type="datetime-local" data-dt value="${dt}" style="min-width:175px"></td>`+HIST.map(c=>`<td><input data-c="${c}" value="${vals&&vals[c]!=null?vals[c]:""}"></td>`).join("")+`<td><button class="chip" onclick="this.closest('tr').remove()">✕</button></td>`}
+ const r=tb.insertRow();r.innerHTML=`<td><input type="datetime-local" data-dt value="${dt}" style="min-width:175px"></td>`+HIST.map(c=>`<td><input data-c="${c}" value="${vals&&vals[c]!=null?vals[c]:""}"></td>`).join("")+`<td><button class="chip" onclick="this.closest('tr').remove();saveDraft()">✕</button></td>`}
 function histRows(){const cur=curTime(),out=[];if(!cur)return out;
  document.querySelectorAll("#tbl tr").forEach((tr,i)=>{if(!i)return;const dt=tr.querySelector("input[data-dt]");if(!dt||!dt.value)return;
   const k=Math.round((cur-new Date(dt.value))/3600000);if(!(k>=1&&k<=11))return;
@@ -232,13 +248,44 @@ function fillHistory(h){if(!Array.isArray(h)||!h.length)return;histInit();ensure
   if(v.MAP==null&&v.SBP!=null&&v.DBP!=null)v.MAP=Math.round(v.DBP+(v.SBP-v.DBP)/3);
   addHistRow(fmtDT(new Date(cur.getTime()-k*3600000)),v);n++});
  if(n)$("hdet").open=true}
+let activePid=null;const DRAFT="sw_draft";
+function draftGet(){try{return JSON.parse(sessionStorage.getItem(DRAFT)||"null")}catch(e){return null}}
+function saveDraft(){if($("v2").classList.contains("hide"))return;try{const d=snapshot();d.curT=$("curT").value;d.pid=$("pid").value;d.hosp=$("hosp").value;
+ sessionStorage.setItem(DRAFT,JSON.stringify(d));
+ if(activePid&&(d.age!=null||Object.values(d.cur||{}).some(v=>v!=null)||(d.history||[]).length)){const r=regGet();r[activePid]=d;localStorage.setItem("sw_patients",JSON.stringify(r));$("autoS").textContent="✓ "+T[L].autos+" "+activePid}}catch(e){}}
+function hideWarn(){$("pidWarn").classList.add("hide")}
+function showWarn(id){$("pidWarn").dataset.id=id;$("pidWarnT").textContent=T[L].exists.replace("{id}",id);$("pidWarn").classList.remove("hide")}
+function setActive(id){$("pid").value=id;activePid=id;hideWarn();$("autoS").textContent="";$("e2").textContent=""}
+async function pidChanged(){const v=$("pid").value.trim().toUpperCase();$("autoS").textContent="";hideWarn();
+ if(!PID.test(v)){activePid=null;return}
+ if(v===activePid)return;
+ activePid=null;
+ if(await getRec(v)){showWarn(v)}else{activePid=v}}
+async function warnLoad(){const id=$("pidWarn").dataset.id;hideWarn();if(await loadById(id))status()}
+function warnOverwrite(){const id=$("pidWarn").dataset.id;hideWarn();activePid=id;saveDraft()}
+function newPatient(id){["age","Temp","HR","Resp","SBP","DBP","WBC","Lactate","O2Sat","Creatinine","Platelets","Glucose","BUN","pH"].forEach(k=>$(k).value="");
+ $("hosp").value=0;$("curT").value="";ensureCurT();histInit();setActive(id);go(2);status();
+ $("e2").style.color="var(--grn)";$("e2").textContent=T[L].newp.replace("{id}",id)}
+function restoreDraft(){const d=draftGet();if(!d)return false;
+ if(d.age!=null)$("age").value=d.age;if(d.gender!=null)$("gender").value=d.gender;
+ Object.keys(d.cur||{}).forEach(k=>{if(d.cur[k]!=null&&$(k))$(k).value=d.cur[k]});
+ if(d.hosp!=null)$("hosp").value=d.hosp;if(d.curT)$("curT").value=d.curT;
+ histInit();fillHistory(d.history);if(d.pid&&PID.test(d.pid.trim().toUpperCase()))setActive(d.pid.trim().toUpperCase());else if(d.pid)$("pid").value=d.pid;return true}
+function resumeDraft(){if(restoreDraft()){go(2);status()}}
+function newReading(){ensureCurT();const cur=curTime(),o={};
+ ["HR","Temp","Resp","SBP","DBP","O2Sat"].forEach(k=>{const v=num(k);if(v!=null)o[k]=v});
+ if(o.SBP!=null&&o.DBP!=null)o.MAP=Math.round(o.DBP+(o.SBP-o.DBP)/3);
+ if(Object.keys(o).length)addHistRow(fmtDT(cur),o);
+ ["HR","Temp","Resp","SBP","DBP","O2Sat","WBC","Lactate"].forEach(k=>$(k).value="");
+ $("curT").value=fmtDT(new Date(cur.getTime()+3600000));$("hdet").open=true;status();$("HR").focus()}
 const PID=/^\s*([A-Za-z]{2,8}-?\d{1,8})\s*$/;
 function regGet(){try{return JSON.parse(localStorage.getItem("sw_patients")||"{}")}catch(e){return {}}}
 function snapshot(){const cur={};["Temp","HR","Resp","SBP","DBP","WBC","Lactate","O2Sat","Creatinine","Platelets","Glucose","BUN","pH"].forEach(k=>cur[k]=num(k));
  const hist=histRows();
  return {age:num("age"),gender:+$("gender").value,cur,history:hist}}
-function savePatient(){$("e2").textContent="";const id=$("pid").value.trim().toUpperCase();if(!PID.test(id)){$("e2").textContent=T[L].badid;return}
- const r=regGet();r[id]=snapshot();localStorage.setItem("sw_patients",JSON.stringify(r));chips();$("e2").style.color="var(--grn)";$("e2").textContent=T[L].savedok+" "+id;setTimeout(()=>{$("e2").style.color=""},2500)}
+async function savePatient(){$("e2").textContent="";const id=$("pid").value.trim().toUpperCase();if(!PID.test(id)){$("e2").textContent=T[L].badid;return}
+ if(id!==activePid&&await getRec(id)){showWarn(id);return}
+ const r=regGet();r[id]=snapshot();localStorage.setItem("sw_patients",JSON.stringify(r));activePid=id;hideWarn();chips();$("e2").style.color="var(--grn)";$("e2").textContent=T[L].savedok+" "+id;setTimeout(()=>{$("e2").style.color=""},2500)}
 function fromDemo(p){const n=p.hours.length,lv=(k,i=n-1)=>{for(let j=i;j>=0;j--)if(p.series[k][j]!=null)return p.series[k][j];return null};
  const dbp=(m,s)=>m!=null&&s!=null?Math.round((3*m-s)/2):null,row=i=>{const o={HR:lv("HR",i),Temp:lv("Temp",i),Resp:lv("Resp",i),SBP:lv("SBP",i),MAP:lv("MAP",i),O2Sat:lv("O2Sat",i)};o.DBP=dbp(o.MAP,o.SBP);return o};
  const c=row(n-1),hist=[];for(let k=1;k<=11&&n-1-k>=0;k++){const o=row(n-1-k);o.hours_ago=k;hist.push(o)}
@@ -248,9 +295,9 @@ async function loadById(id){id=id.toUpperCase();let rec=regGet()[id];
  if(!rec)return false;
  if(rec.age!=null)$("age").value=rec.age;if(rec.gender!=null)$("gender").value=rec.gender;
  Object.keys(rec.cur||{}).forEach(k=>{if(rec.cur[k]!=null&&$(k))$(k).value=rec.cur[k]});
- histInit();fillHistory(rec.history);return true}
+ histInit();fillHistory(rec.history);setActive(id);return true}
 function chips(){const ids=["ICU-101","ICU-102","ICU-103","ICU-104","ICU-105","ICU-106","ICU-107","ICU-108"],mine=Object.keys(regGet());
- $("chips").innerHTML=ids.map(i=>`<button class="chip" onclick="pickId('${i}')">${i}</button>`).join("")+mine.map(i=>`<button class="chip me" onclick="pickId('${i}')">${i} ★</button>`).join("")}
+ const dr=draftGet();$("chips").innerHTML=(dr&&(dr.age!=null||(dr.cur&&dr.cur.HR!=null))?`<button class="chip" style="border-color:var(--p);background:var(--soft)" onclick="resumeDraft()">${T[L].draftb}${dr.pid?" ("+dr.pid+")":""}</button>`:"")+ids.map(i=>`<button class="chip" onclick="pickId('${i}')">${i}</button>`).join("")+mine.map(i=>`<button class="chip me" onclick="pickId('${i}')">${i} ★</button>`).join("")}
 function pickId(i){$("txt").value=i;$("cnt").textContent=i.length+"/1000";doExtract()}
 async function getRec(id){let rec=regGet()[id];
  if(!rec&&typeof loadData==="function"){await loadData();const p=(typeof DATA!=="undefined"&&DATA||[]).find(x=>x.id==id);if(p)rec=fromDemo(p)}return rec||null}
@@ -260,10 +307,10 @@ async function applyAndSave(d,id){let hist=d.history;
    hist=[{hours_ago:1,HR:c.HR,Temp:c.Temp,Resp:c.Resp,SBP:c.SBP,DBP:c.DBP,O2Sat:c.O2Sat,MAP:(c.SBP!=null&&c.DBP!=null)?Math.round(c.DBP+(c.SBP-c.DBP)/3):null}]
     .concat((base.history||[]).map(h=>Object.assign({},h,{hours_ago:h.hours_ago+1}))).filter(h=>h.hours_ago<=11)}}
  fillHistory(hist);
- if(id){const r=regGet();r[id]=snapshot();localStorage.setItem("sw_patients",JSON.stringify(r));$("pid").value=id;chips()}}
+ if(id){const r=regGet();r[id]=snapshot();localStorage.setItem("sw_patients",JSON.stringify(r));setActive(id);chips()}}
 function manual(){go(2);status()}
 async function doExtract(){$("e1").textContent="";if(!$("txt").value.trim()){$("e1").textContent=T[L].errReq;return}
- const idm=$("txt").value.match(PID);if(idm){if(await loadById(idm[1])){go(2);status();return}$("e1").textContent=T[L].noid;return}
+ const idm=$("txt").value.match(PID);if(idm){if(await loadById(idm[1])){go(2);status();return}newPatient(idm[1].toUpperCase());return}
  let pidTxt=null,body=$("txt").value;const m2=body.match(/^\s*([A-Za-z]{2,8}-?\d{1,8})[\s:,.\-]+([\s\S]{12,})$/);if(m2){pidTxt=m2[1].toUpperCase();body=m2[2]}
  const b=$("bx");b.disabled=true;const o=b.innerHTML;b.querySelector("span span").textContent=T[L].wait;
  try{const r=await fetch("/api/extract",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:body})});
@@ -294,5 +341,5 @@ function render(d){const t=T[L],p=d.risk*100,c=p>=70?"hi":p>=40?"mid":"lo",icon=
  const finds=fs.filter(f=>f.shap>0).slice(0,3).map(f=>label(f.feature).split(" · ")[0]).join(", ")||"—";
  const rec=c=="hi"?t.recHi:c=="mid"?t.recMid:t.recLo;
  $("sum").innerHTML=`<div class="sum"><div class="ico">👤</div><div><b>${who}</b></div></div><div class="sum"><div class="ico">▤</div><div><b>${t.findings}:</b> ${finds}</div></div><div class="sum"><div class="ico">💬</div><div><b>${t.rec}:</b> ${rec}</div></div>`}
-histInit();setL("mk");chips();go(0);
+histInit();setL("mk");chips();go(0);$("v2").addEventListener("input",()=>saveDraft());$("v2").addEventListener("change",()=>saveDraft());
 </script></body></html>
