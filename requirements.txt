@@ -1,0 +1,8 @@
+fastapi
+numpy
+pandas
+scikit-learn
+xgboost-cpu
+joblib
+httpx
+python-dotenv

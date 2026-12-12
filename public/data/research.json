@@ -1,0 +1,17 @@
+{"models":[
+{"m":"Logistic Regression","f":"No entropy","auroc":0.6532,"auprc":0.6608,"f1":0.6104,"sens":0.6267,"spec":0.5733},
+{"m":"Logistic Regression","f":"Resp entropy","auroc":0.6546,"auprc":0.6620,"f1":0.6319,"sens":0.6467,"spec":0.6000},
+{"m":"Logistic Regression","f":"All entropy","auroc":0.6624,"auprc":0.6671,"f1":0.6349,"sens":0.6667,"spec":0.5667},
+{"m":"XGBoost","f":"No entropy","auroc":0.7082,"auprc":0.6700,"f1":0.6754,"sens":0.6867,"spec":0.6533},
+{"m":"XGBoost","f":"Resp entropy","auroc":0.7045,"auprc":0.6684,"f1":0.6774,"sens":0.7000,"spec":0.6333},
+{"m":"XGBoost","f":"All entropy","auroc":0.7024,"auprc":0.6684,"f1":0.6623,"sens":0.6800,"spec":0.6267},
+{"m":"LSTM","f":"No entropy","auroc":0.6807,"auprc":0.6811,"f1":0.5980,"sens":0.6000,"spec":0.5933},
+{"m":"LSTM","f":"Resp entropy","auroc":0.6760,"auprc":0.6964,"f1":0.6209,"sens":0.6333,"spec":0.5933},
+{"m":"LSTM","f":"All entropy","auroc":0.6805,"auprc":0.6649,"f1":0.6343,"sens":0.6533,"spec":0.5933},
+{"m":"XGBoost (tuned) + labs","f":"Deployed model","auroc":0.7507,"auprc":0.7363,"f1":0.7016,"sens":0.7133,"spec":0.6800}],
+"entropy":[
+{"v":"HR","sep":0.8454,"ctl":0.8556,"p":0.8607,"sig":false},
+{"v":"MAP","sep":1.0958,"ctl":1.0409,"p":0.5567,"sig":false},
+{"v":"O2Sat","sep":1.0958,"ctl":1.1887,"p":0.6479,"sig":false},
+{"v":"SBP","sep":1.0409,"ctl":1.0409,"p":0.1602,"sig":false},
+{"v":"Resp","sep":1.0958,"ctl":1.3222,"p":0.0000,"sig":true}]}
