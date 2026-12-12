@@ -80,3 +80,9 @@ app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 @app.get("/")
 def index():
     return FileResponse(ROOT / "static" / "index.html")
+
+
+# Local runs: serve /app2.js and /data/* from public/ (on Vercel the CDN serves them).
+# Mounted last so the routes above take precedence.
+if (ROOT / "public").is_dir():
+    app.mount("/", StaticFiles(directory=ROOT / "public"), name="public")
